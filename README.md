@@ -17,3 +17,7 @@ Variables de entorno opcionales: DB_URL, DB_USER, DB_PASSWORD.
 ## Usuarios de prueba
 
 admin / admin123, recepcion / recep123, ana / ana123, luis / luis123
+
+## Swagger
+
+http://localhost:8080/doc/swagger-ui.html

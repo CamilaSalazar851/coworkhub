@@ -1,5 +1,6 @@
 package com.coworkhub.presentation;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.coworkhub.business.BookingService;
 import com.coworkhub.persistence.entity.*;
 import com.coworkhub.presentation.dto.*;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Reservas", description = "Reservas y disponibilidad")
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
