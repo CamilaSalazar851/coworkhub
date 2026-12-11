@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface BookingService {
     BookingResponse create(BookingRequest request);
+    BookingResponse addService(Long id, BookingRequest.Item item);
+    void removeService(Long id, Long serviceId);
     BookingResponse find(Long id);
     List<BookingResponse> search(Long memberId, Long roomId, LocalDate date, BookingStatus status);
     BookingResponse confirm(Long id);

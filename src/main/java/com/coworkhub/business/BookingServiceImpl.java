@@ -60,21 +60,53 @@ public class BookingServiceImpl implements BookingService {
         booking.setEndTime(end);
         booking.setAttendees(req.attendees());
         booking.setRoomCost(roomCost(member, room, start, minutes));
-        for (BookingRequest.Item line : Optional.ofNullable(req.services()).orElse(List.of())) {
-            AdditionalService service = services.findById(line.serviceId())
-                    .orElseThrow(() -> BusinessException.notFound("El servicio"));
-            BookingItem item = new BookingItem();
-            item.setBooking(booking);
-            item.setService(service);
-            item.setQuantity(line.quantity());
-            item.setAppliedUnitPrice(service.getUnitPrice());
-            booking.getItems().add(item);
+        Optional.ofNullable(req.services()).orElse(List.of()).forEach(line -> addItem(booking, line));
+        recalculate(booking);
+        return BookingResponse.from(bookings.save(booking));
+    }
+
+    @Override
+    public BookingResponse addService(Long id, BookingRequest.Item line) {
+        Booking booking = pending(id);
+        addItem(booking, line);
+        recalculate(booking);
+        return BookingResponse.from(booking);
+    }
+
+    @Override
+    public void removeService(Long id, Long serviceId) {
+        Booking booking = pending(id);
+        if (!booking.getItems().removeIf(i -> i.getService().getId().equals(serviceId))) {
+            throw BusinessException.notFound("El servicio en la reserva");
         }
+        recalculate(booking);
+    }
+
+    // RN-10: los servicios solo se cambian en reservas PENDING
+    private Booking pending(Long id) {
+        Booking booking = get(id);
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            throw BusinessException.rule("RN-10", "Solo se cambian servicios de reservas PENDING");
+        }
+        return booking;
+    }
+
+    private void addItem(Booking booking, BookingRequest.Item line) {
+        AdditionalService service = services.findById(line.serviceId())
+                .orElseThrow(() -> BusinessException.notFound("El servicio"));
+        BookingItem item = new BookingItem();
+        item.setBooking(booking);
+        item.setService(service);
+        item.setQuantity(line.quantity());
+        item.setAppliedUnitPrice(service.getUnitPrice());
+        booking.getItems().add(item);
+    }
+
+    private void recalculate(Booking booking) {
         booking.setServicesCost(booking.getItems().stream()
                 .map(i -> i.getAppliedUnitPrice().multiply(BigDecimal.valueOf(i.getQuantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add));
         booking.setTotalCost(booking.getRoomCost().add(booking.getServicesCost()));
-        return BookingResponse.from(bookings.save(booking));
     }
 
     // RN-07: las horas incluidas en el plan son gratis; las demas llevan descuento

@@ -10,6 +10,8 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Query("select b.room.id from Booking b where b.status in :active and b.startTime < :end and b.endTime > :start")
     Set<Long> busyRooms(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end, @Param("active") List<BookingStatus> active);
 
+    boolean existsByMemberId(Long memberId);
+
     long countByMemberIdAndStatusInAndStartTimeAfter(Long memberId, List<BookingStatus> status, LocalDateTime now);
 
     List<Booking> findByMemberIdAndStatusNotAndStartTimeBetween(Long memberId, BookingStatus status, LocalDateTime from, LocalDateTime to);

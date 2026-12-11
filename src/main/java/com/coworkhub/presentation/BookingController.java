@@ -50,6 +50,16 @@ public class BookingController {
         return service.complete(id);
     }
 
+    @PostMapping("/reservas/{id}/servicios")
+    public BookingResponse addService(@PathVariable Long id, @Valid @RequestBody BookingRequest.Item item) {
+        return service.addService(id, item);
+    }
+
+    @DeleteMapping("/reservas/{id}/servicios/{servicioId}")
+    public void removeService(@PathVariable Long id, @PathVariable Long servicioId) {
+        service.removeService(id, servicioId);
+    }
+
     @GetMapping("/disponibilidad")
     public List<RoomResponse> available(@RequestParam Long sedeId, @RequestParam LocalDate fecha,
             @RequestParam LocalTime horaInicio, @RequestParam LocalTime horaFin,
