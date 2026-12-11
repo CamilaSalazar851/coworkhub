@@ -1,0 +1,15 @@
+# CoWorkHub
+
+Aplicación para gestionar una red de coworking (Java 21, Spring Boot, MySQL y JavaScript).
+
+## Base de datos (Docker)
+
+    docker run -d --name coworkhub-mysql -e MYSQL_DATABASE=coworkhub -e MYSQL_USER=coworkhub -e MYSQL_PASSWORD=coworkhub -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -v coworkhub-datos:/var/lib/mysql mysql:8.4
+
+## Ejecutar
+
+    mvn spring-boot:run
+
+Estado del servicio: http://localhost:8080/actuator/health
+
+Variables de entorno opcionales: DB_URL, DB_USER, DB_PASSWORD.
