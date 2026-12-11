@@ -51,3 +51,6 @@ INSERT INTO booking_items (booking_id,service_id,quantity,applied_unit_price) VA
 INSERT INTO booking_items (booking_id,service_id,quantity,applied_unit_price) VALUES (9,2,10,500);
 INSERT INTO booking_items (booking_id,service_id,quantity,applied_unit_price) VALUES (10,1,4,3000);
 INSERT INTO booking_items (booking_id,service_id,quantity,applied_unit_price) VALUES (13,3,1,5000);
+INSERT INTO bookings (id,start_time,end_time,attendees,status,room_cost,services_cost,total_cost,cancellation_fee,room_id,member_id) VALUES (16,TIMESTAMPADD(HOUR,30,NOW()),TIMESTAMPADD(HOUR,32,NOW()),1,'CONFIRMED',0,0,0,0,4,2);
+INSERT INTO bookings (id,start_time,end_time,attendees,status,room_cost,services_cost,total_cost,cancellation_fee,room_id,member_id) VALUES (17,TIMESTAMPADD(HOUR,5,NOW()),TIMESTAMPADD(HOUR,7,NOW()),1,'CONFIRMED',40000,0,40000,0,5,2);
+INSERT INTO bookings (id,start_time,end_time,attendees,status,room_cost,services_cost,total_cost,cancellation_fee,room_id,member_id) VALUES (18,TIMESTAMPADD(HOUR,1,NOW()),TIMESTAMPADD(HOUR,3,NOW()),1,'CONFIRMED',0,0,0,0,4,2);
