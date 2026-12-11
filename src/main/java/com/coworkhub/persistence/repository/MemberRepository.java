@@ -14,4 +14,6 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 
     @Query("select m from Member m join fetch m.plan where lower(m.fullName) like :name and (:status is null or m.status = :status)")
     List<Member> search(@Param("name") String name, @Param("status") MemberStatus status);
+
+    boolean existsByPlanId(Long planId);
 }

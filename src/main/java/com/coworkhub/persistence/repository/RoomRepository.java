@@ -13,4 +13,9 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
 
     @EntityGraph(attributePaths = {"location", "equipment"})
     List<Room> findByLocationIdAndActiveTrue(Long locationId);
+
+    boolean existsByLocationId(Long locationId);
+    boolean existsByEquipmentId(Long equipmentId);
+    boolean existsByLocationIdAndNameIgnoreCaseAndIdNot(Long locationId, String name, Long id);
+    List<Room> findByLocationId(Long locationId);
 }

@@ -26,4 +26,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         order by b.startTime""")
     List<Booking> search(@Param("memberId") Long memberId, @Param("roomId") Long roomId,
             @Param("from") LocalDateTime from, @Param("to") LocalDateTime to, @Param("status") BookingStatus status);
+
+    boolean existsByRoomId(Long roomId);
 }
