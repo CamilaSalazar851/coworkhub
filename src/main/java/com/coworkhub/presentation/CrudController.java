@@ -1,5 +1,6 @@
 package com.coworkhub.presentation;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.coworkhub.business.CrudService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -24,17 +25,20 @@ public abstract class CrudController<Q, S> {
         return service.find(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public S create(@Valid @RequestBody Q request) {
         return service.create(request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public S update(@PathVariable Long id, @Valid @RequestBody Q request) {
         return service.update(id, request);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         service.delete(id);

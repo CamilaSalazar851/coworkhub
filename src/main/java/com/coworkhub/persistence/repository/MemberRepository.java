@@ -16,4 +16,6 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     List<Member> search(@Param("name") String name, @Param("status") MemberStatus status);
 
     boolean existsByPlanId(Long planId);
+
+    java.util.Optional<Member> findByAccountUsername(String username);
 }

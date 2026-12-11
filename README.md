@@ -21,3 +21,9 @@ admin / admin123, recepcion / recep123, ana / ana123, luis / luis123
 ## Swagger
 
 http://localhost:8080/doc/swagger-ui.html
+
+## Roles
+
+ADMIN: todo. RECEPTIONIST: miembros y reservas. MEMBER: solo sus reservas y su consumo.
+
+Inicia sesion en POST /auth/login y usa el token en el boton Authorize de Swagger. Variable opcional: JWT_SECRET.
