@@ -64,7 +64,7 @@ public class SecurityConfig {
         http.csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/actuator/health", "/doc/**", "/swagger-ui/**",
+                        .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/favicon.ico", "/auth/login", "/actuator/health", "/doc/**", "/swagger-ui/**",
                                 "/v3/api-docs/**", "/error").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(o -> o

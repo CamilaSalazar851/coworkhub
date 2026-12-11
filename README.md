@@ -33,3 +33,7 @@ Inicia sesion en POST /auth/login y usa el token en el boton Authorize de Swagge
     mvn test
 
 Las pruebas de reglas de negocio no necesitan la base de datos.
+
+## Frontend
+
+Se sirve desde el mismo backend (HTML, CSS y JavaScript sin frameworks): http://localhost:8080/
