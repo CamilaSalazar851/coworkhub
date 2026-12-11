@@ -13,3 +13,7 @@ Aplicación para gestionar una red de coworking (Java 21, Spring Boot, MySQL y J
 Estado del servicio: http://localhost:8080/actuator/health
 
 Variables de entorno opcionales: DB_URL, DB_USER, DB_PASSWORD.
+
+## Usuarios de prueba
+
+admin / admin123, recepcion / recep123, ana / ana123, luis / luis123
