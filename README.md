@@ -27,3 +27,9 @@ http://localhost:8080/doc/swagger-ui.html
 ADMIN: todo. RECEPTIONIST: miembros y reservas. MEMBER: solo sus reservas y su consumo.
 
 Inicia sesion en POST /auth/login y usa el token en el boton Authorize de Swagger. Variable opcional: JWT_SECRET.
+
+## Pruebas
+
+    mvn test
+
+Las pruebas de reglas de negocio no necesitan la base de datos.
